@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "@fontsource/vazirmatn/300.css";
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+@import "@fontsource/vazirmatn/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@layer base {
+  :root {
+    --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    --font-en: "Inter", "Vazirmatn", system-ui, sans-serif;
+    --bg-canvas:
+      radial-gradient(circle at 10% 12%, rgba(15, 37, 68, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 88% 14%, rgba(12, 74, 94, 0.2) 0%, transparent 44%),
+      radial-gradient(circle at 76% 88%, rgba(45, 212, 191, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.18) 0%, transparent 44%),
+      linear-gradient(142deg, #c9d7e6 0%, #d4e3e9 46%, #c6dcd9 100%);
+    --glass-bg: rgba(238, 244, 249, 0.76);
+    --glass-bg-strong: rgba(242, 247, 251, 0.86);
+    --glass-border: rgba(15, 37, 68, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.68);
+    --panel-shadow: 0 8px 24px -10px rgba(15, 37, 68, 0.14), 0 2px 4px rgba(12, 74, 94, 0.06);
+    --panel-shadow-strong: 0 18px 40px -14px rgba(15, 37, 68, 0.22), 0 4px 10px rgba(12, 74, 94, 0.08);
+    --text-primary: #141e2e;
+    --text-secondary: #374356;
+    --text-muted: #526074;
+    --input-bg: rgba(255, 255, 255, 0.78);
+    --table-hover: rgba(15, 23, 42, 0.035);
+    color-scheme: light;
+  }
+
+  html.dark {
+    --bg-canvas: radial-gradient(circle at 15% 15%, #122347 0%, #091124 45%, #050914 100%);
+    --glass-bg: rgba(15, 25, 48, 0.58);
+    --glass-bg-strong: rgba(13, 22, 43, 0.82);
+    --glass-border: rgba(148, 163, 184, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --panel-shadow: 0 10px 35px -12px rgba(2, 6, 23, 0.45);
+    --panel-shadow-strong: 0 18px 48px -16px rgba(2, 6, 23, 0.6);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(15, 23, 42, 0.62);
+    --table-hover: rgba(56, 189, 248, 0.07);
+    color-scheme: dark;
+  }
+
+  html {
+    font-size: 16.5px;
+    font-family: var(--font-fa);
+    color: var(--text-primary);
+    background: var(--bg-canvas);
+    min-height: 100vh;
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-en);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg-canvas);
+  }
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--panel-shadow), inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--panel-shadow-strong), inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.9;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(14, 116, 144, 0.6);
+  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+
+html.dark .glass-input:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.brand-sql-text {
+  background: linear-gradient(95deg, #0369a1 0%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .brand-sql-text {
+  background: linear-gradient(95deg, #38bdf8 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ambient-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.34;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+html:not(.dark) .ambient-orb {
+  opacity: 0.2;
+  filter: blur(110px);
+}
+.login-card-accent {
+  position: relative;
+  overflow: hidden;
+}
+.login-card-accent::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0f2544 0%, #0c4a5e 45%, #38bdf8 78%, #34d399 100%);
+}
+html:not(.dark) .login-stage {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(15, 37, 68, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(12, 74, 94, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.14) 0%, transparent 55%);
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, -25px) scale(1.08); }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== High-contrast, glare-free Light Mode semantic palette ===== */
+html:not(.dark) .text-emerald-200,
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 { color: #047857 !important; }
+
+html:not(.dark) .text-teal-300 { color: #0f766e !important; }
+
+html:not(.dark) .text-sky-300,
+html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
+
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400 { color: #b45309 !important; }
+
+html:not(.dark) .text-rose-200,
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400 { color: #be123c !important; }
+
+html:not(.dark) .text-indigo-300 { color: #4338ca !important; }
+
+html:not(.dark) .text-slate-300 { color: #334155 !important; }
+
+/* Subtle slate surfaces instead of invisible white-on-white */
+html:not(.dark) .bg-white\/5,
+html:not(.dark) .bg-white\/\[0\.02\] { background-color: rgba(15, 23, 42, 0.04) !important; }
+html:not(.dark) .bg-white\/10 { background-color: rgba(15, 23, 42, 0.07) !important; }
+html:not(.dark) .bg-white\/15 { background-color: rgba(15, 23, 42, 0.1) !important; }
+html:not(.dark) .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.045) !important; }
+html:not(.dark) .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, 0.085) !important; }
+html:not(.dark) .hover\:bg-white\/15:hover { background-color: rgba(15, 23, 42, 0.115) !important; }
+html:not(.dark) .hover\:bg-white\/20:hover { background-color: rgba(15, 23, 42, 0.14) !important; }
+
+/* Crisp dividers & borders in light mode */
+html:not(.dark) .border-white\/10 { border-color: rgba(15, 23, 42, 0.11) !important; }
+html:not(.dark) .divide-white\/5 > :not(:last-child) { border-color: rgba(15, 23, 42, 0.085) !important; }
+
+/* Crisp, restful tinted pills & badges in light mode */
+html:not(.dark) .bg-emerald-500\/10,
+html:not(.dark) .bg-emerald-500\/15 { background-color: rgba(4, 120, 87, 0.09) !important; }
+html:not(.dark) .bg-emerald-500\/20,
+html:not(.dark) .bg-emerald-500\/25 { background-color: rgba(4, 120, 87, 0.14) !important; }
+html:not(.dark) .border-emerald-400\/25,
+html:not(.dark) .border-emerald-400\/30,
+html:not(.dark) .border-emerald-400\/35,
+html:not(.dark) .border-emerald-400\/40 { border-color: rgba(4, 120, 87, 0.28) !important; }
+
+html:not(.dark) .bg-sky-500\/10,
+html:not(.dark) .bg-sky-500\/15 { background-color: rgba(3, 105, 161, 0.09) !important; }
+html:not(.dark) .bg-sky-500\/20,
+html:not(.dark) .bg-sky-500\/25 { background-color: rgba(3, 105, 161, 0.13) !important; }
+html:not(.dark) .border-sky-400\/25,
+html:not(.dark) .border-sky-400\/30,
+html:not(.dark) .border-sky-400\/35,
+html:not(.dark) .border-sky-400\/40 { border-color: rgba(3, 105, 161, 0.28) !important; }
+
+html:not(.dark) .bg-rose-500\/10,
+html:not(.dark) .bg-rose-500\/15 { background-color: rgba(190, 18, 60, 0.09) !important; }
+html:not(.dark) .bg-rose-500\/20,
+html:not(.dark) .bg-rose-500\/25 { background-color: rgba(190, 18, 60, 0.13) !important; }
+html:not(.dark) .border-rose-400\/25,
+html:not(.dark) .border-rose-400\/30,
+html:not(.dark) .border-rose-400\/35,
+html:not(.dark) .border-rose-400\/40 { border-color: rgba(190, 18, 60, 0.28) !important; }
+
+html:not(.dark) .bg-amber-500\/15 { background-color: rgba(180, 83, 9, 0.1) !important; }
+html:not(.dark) .border-amber-400\/25,
+html:not(.dark) .border-amber-400\/30 { border-color: rgba(180, 83, 9, 0.28) !important; }
+
+html:not(.dark) .bg-indigo-500\/15 { background-color: rgba(67, 56, 202, 0.09) !important; }
+html:not(.dark) .bg-indigo-500\/20 { background-color: rgba(67, 56, 202, 0.13) !important; }
+html:not(.dark) .border-indigo-400\/25,
+html:not(.dark) .border-indigo-400\/30 { border-color: rgba(67, 56, 202, 0.26) !important; }
+
+html:not(.dark) .bg-teal-500\/15 { background-color: rgba(15, 118, 110, 0.09) !important; }
+html:not(.dark) .border-teal-400\/30 { border-color: rgba(15, 118, 110, 0.28) !important; }
+
+html:not(.dark) .bg-slate-500\/15,
+html:not(.dark) .bg-slate-500\/20 { background-color: rgba(51, 65, 85, 0.1) !important; }
+html:not(.dark) .border-slate-400\/25,
+html:not(.dark) .border-slate-400\/30 { border-color: rgba(51, 65, 85, 0.25) !important; }
+
+/* Restful, refined primary CTA buttons in light mode (no neon burn) */
+html:not(.dark) button.bg-gradient-to-r.from-sky-500.to-emerald-500,
+html:not(.dark) button.bg-gradient-to-r.from-sky-500.via-blue-500.to-emerald-500 {
+  background-image: linear-gradient(95deg, #0369a1 0%, #0f766e 100%) !important;
+  box-shadow: 0 4px 12px -4px rgba(3, 105, 161, 0.35) !important;
+}
+
+/* Keep secondary/muted text crisp and readable in light mode */
+html:not(.dark) .opacity-50 { opacity: 0.72; }
+html:not(.dark) .opacity-55 { opacity: 0.74; }
+html:not(.dark) .opacity-60 { opacity: 0.78; }
+html:not(.dark) .opacity-65 { opacity: 0.8; }
+html:not(.dark) .opacity-70 { opacity: 0.84; }
+
+/* ===== Refined, consistent Hover effect for ALL cards across ALL pages & roles ===== */
+main .glass-panel.rounded-2xl,
+main button.glass-panel,
+main .rounded-xl.border {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+main .glass-panel.rounded-2xl:hover,
+main button.glass-panel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow:
+    0 14px 32px -12px rgba(2, 6, 23, 0.55),
+    0 0 0 1px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+main .rounded-xl.border:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 8px 20px -10px rgba(2, 6, 23, 0.42);
+}
+
+html:not(.dark) main .glass-panel.rounded-2xl:hover,
+html:not(.dark) main button.glass-panel:hover {
+  border-color: rgba(3, 105, 161, 0.28);
+  box-shadow:
+    0 12px 26px -10px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(3, 105, 161, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+html:not(.dark) main .rounded-xl.border:hover {
+  border-color: rgba(3, 105, 161, 0.28);
+  box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.14);
+}
+
+/* Keep form buttons / badges inside tables from jumping */
+main table button:hover,
+main button.rounded-xl.border:hover {
+  transform: translateY(-1px);
+}
+html:not(.dark) .ambient-orb.bg-sky-500 { background-color: #38bdf8; }
+html:not(.dark) .ambient-orb.bg-emerald-500 { background-color: #0c4a5e; }
+html:not(.dark) .ambient-orb.bg-indigo-500 { background-color: #0f2544; }
